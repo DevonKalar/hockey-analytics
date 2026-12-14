@@ -10,7 +10,8 @@
     "format:check": "prettier --check . && pnpm -r --if-present format:check",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",
-    "boundaries": "pnpm -r --if-present boundaries"
+    "boundaries": "pnpm -r --if-present boundaries",
+    "test": "pnpm -r --if-present test"
   },
   "devDependencies": {
     "prettier": "^3.10.2"
