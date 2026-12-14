@@ -1,0 +1,181 @@
+/*
+ * The Forecheck design tokens. This file is their source of truth.
+ *
+ * Import it after "tailwindcss". Utilities take the token names, such as
+ * bg-surface-100, text-ink-muted or rounded-md. Tailwind's default colours,
+ * fonts, type sizes, radii and shadows are removed. The spacing scale is kept:
+ * space-1 to space-4 are p-1 to p-4, then space-5 is p-6, space-6 is p-8,
+ * space-7 is p-12 and space-8 is p-16.
+ *
+ * Arena (dark) is the default theme. Ice (light) is data-theme="ice".
+ */
+
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+/* Colours that are the same in both themes. */
+:root {
+  --fc-red: #c8102e;
+  --fc-red-hover: #a50d26;
+  --fc-on-red: #ffffff;
+  --fc-gold: #f1be48;
+  --fc-gold-hover: #d9a733;
+  --fc-on-gold: #141414;
+}
+
+:root,
+[data-theme="arena"] {
+  color-scheme: dark;
+
+  --fc-surface-000: #0c0c0e;
+  --fc-surface-100: #16161a;
+  --fc-surface-200: #212126;
+  --fc-line: #2c2c33;
+  --fc-line-strong: #6a6a75;
+  --fc-ink: #f3f1ec;
+  --fc-ink-muted: #a6a39d;
+  --fc-ink-faint: #7a7771;
+  --fc-red-text: #ff6b7d;
+  --fc-red-soft: #3b1118;
+  --fc-gold-text: #f1be48;
+  --fc-gold-soft: #352a10;
+  --fc-steel: #8db4de;
+  --fc-steel-soft: #1b2633;
+  --fc-focus: #f1be48;
+  --fc-heat-1: #2a1418;
+  --fc-heat-2: #5c1522;
+  --fc-heat-3: #a3122c;
+  --fc-heat-4: #e2473a;
+  --fc-heat-5: #f6c453;
+  --fc-div-neg-2: #8db4de;
+  --fc-div-neg-1: #46698f;
+  --fc-div-mid: #55555e;
+  --fc-div-pos-1: #9a2a3b;
+  --fc-div-pos-2: #ff6b7d;
+  --fc-rink-ice: #1d1f24;
+  --fc-rink-board: #6a6a75;
+  --fc-rink-red: #b3203a;
+  --fc-rink-blue: #3c64b4;
+  --fc-shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="ice"] {
+  color-scheme: light;
+
+  --fc-surface-000: #f6f5f2;
+  --fc-surface-100: #ffffff;
+  --fc-surface-200: #eeece7;
+  --fc-line: #e0ddd6;
+  --fc-line-strong: #8a867e;
+  --fc-ink: #141414;
+  --fc-ink-muted: #5c5952;
+  --fc-ink-faint: #8a867e;
+  --fc-red-text: #b10e29;
+  --fc-red-soft: #fce4e7;
+  --fc-gold-text: #805800;
+  --fc-gold-soft: #fdf1d4;
+  --fc-steel: #2f5d8f;
+  --fc-steel-soft: #e3ecf6;
+  --fc-focus: #141414;
+  --fc-heat-1: #fbe3e6;
+  --fc-heat-2: #f2a3ae;
+  --fc-heat-3: #dc4a5e;
+  --fc-heat-4: #b10e29;
+  --fc-heat-5: #6e0a1a;
+  --fc-div-neg-2: #2f5d8f;
+  --fc-div-neg-1: #9cb9d9;
+  --fc-div-mid: #c4c0b8;
+  --fc-div-pos-1: #ef9aa6;
+  --fc-div-pos-2: #b10e29;
+  --fc-rink-ice: #fbfcfd;
+  --fc-rink-board: #8a867e;
+  --fc-rink-red: #d9566b;
+  --fc-rink-blue: #5d86d6;
+  --fc-shadow-card:
+    0 1px 2px rgba(20, 20, 20, 0.06), 0 4px 16px rgba(20, 20, 20, 0.06);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-surface-000: var(--fc-surface-000);
+  --color-surface-100: var(--fc-surface-100);
+  --color-surface-200: var(--fc-surface-200);
+  --color-line: var(--fc-line);
+  --color-line-strong: var(--fc-line-strong);
+  --color-ink: var(--fc-ink);
+  --color-ink-muted: var(--fc-ink-muted);
+  --color-ink-faint: var(--fc-ink-faint);
+  --color-red: var(--fc-red);
+  --color-red-hover: var(--fc-red-hover);
+  --color-on-red: var(--fc-on-red);
+  --color-red-text: var(--fc-red-text);
+  --color-red-soft: var(--fc-red-soft);
+  --color-gold: var(--fc-gold);
+  --color-gold-hover: var(--fc-gold-hover);
+  --color-on-gold: var(--fc-on-gold);
+  --color-gold-text: var(--fc-gold-text);
+  --color-gold-soft: var(--fc-gold-soft);
+  --color-steel: var(--fc-steel);
+  --color-steel-soft: var(--fc-steel-soft);
+  --color-focus: var(--fc-focus);
+  --color-heat-1: var(--fc-heat-1);
+  --color-heat-2: var(--fc-heat-2);
+  --color-heat-3: var(--fc-heat-3);
+  --color-heat-4: var(--fc-heat-4);
+  --color-heat-5: var(--fc-heat-5);
+  --color-div-neg-2: var(--fc-div-neg-2);
+  --color-div-neg-1: var(--fc-div-neg-1);
+  --color-div-mid: var(--fc-div-mid);
+  --color-div-pos-1: var(--fc-div-pos-1);
+  --color-div-pos-2: var(--fc-div-pos-2);
+  --color-rink-ice: var(--fc-rink-ice);
+  --color-rink-board: var(--fc-rink-board);
+  --color-rink-red: var(--fc-rink-red);
+  --color-rink-blue: var(--fc-rink-blue);
+
+  --font-*: initial;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-*: initial;
+  --text-data-sm: 11px;
+  --text-data-sm--line-height: 16px;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-data: 13px;
+  --text-data--line-height: 18px;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-title: 18px;
+  --text-title--line-height: 24px;
+  --text-heading-2: 22px;
+  --text-heading-2--line-height: 28px;
+  --text-heading-1: 32px;
+  --text-heading-1--line-height: 36px;
+  --text-stat: 40px;
+  --text-stat--line-height: 44px;
+  --text-display: 72px;
+  --text-display--line-height: 72px;
+
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 999px;
+
+  --shadow-*: initial;
+  --shadow-card: var(--fc-shadow-card);
+}
+
+@layer base {
+  body {
+    @apply bg-surface-000 font-sans text-body text-ink antialiased;
+  }
+}

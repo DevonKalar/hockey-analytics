@@ -1,3 +1,3 @@
-import { forecheckEslint } from "@forecheck/config/eslint";
+import { forecheckReactEslint } from "@forecheck/config/eslint-react";
 
-export default forecheckEslint(import.meta.dirname);
+export default forecheckReactEslint(import.meta.dirname);
