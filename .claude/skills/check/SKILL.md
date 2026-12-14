@@ -35,13 +35,17 @@ already cover, and don't run a tool twice.
 | 6 | OpenAPI drift | OpenAPI schema generation in `apps/api` | `pnpm gen:api`, then `git diff --exit-code -- apps/web/src/api/schema.d.ts` |
 | 7 | API tests | Python test files | `uv run --directory apps/api pytest` |
 | 8 | Web and UI tests | JS test files | `pnpm test` |
-| 9 | Storybook smoke | `packages/ui` stories | the Storybook test script in `packages/ui/package.json` |
+| 9 | Storybook build | `packages/ui` stories | `pnpm --filter @forecheck/ui build-storybook` |
 | 10 | API image | `apps/api/Dockerfile` | `docker build apps/api` |
 | 11 | Web image | `apps/web/Dockerfile` | `docker build -f apps/web/Dockerfile .` |
 
 Rows 1 to 4 cover both languages: each root script also runs the matching
 script in `apps/api/package.json`. To check one side only, use
 `pnpm --filter @forecheck/api <script>`.
+
+Row 8 also runs every story, with its accessibility checks, in both themes.
+It needs a browser once per machine:
+`pnpm --filter @forecheck/ui exec playwright install --only-shell chromium`.
 
 Run `pnpm install --frozen-lockfile` first. When you add the code a row needs,
 add its command to the CI workflow in the same PR.

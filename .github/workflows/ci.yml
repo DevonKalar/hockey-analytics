@@ -32,6 +32,12 @@ jobs:
       - run: pnpm --filter '!@forecheck/api' lint
       - run: pnpm --filter '!@forecheck/api' typecheck
       - run: pnpm --filter '!@forecheck/api' boundaries
+      # Stories run in a real browser.
+      - run: >-
+          pnpm --filter @forecheck/ui exec playwright install --with-deps
+          --only-shell chromium
+      - run: pnpm --filter '!@forecheck/api' test
+      - run: pnpm --filter @forecheck/ui build-storybook
 
   api:
     runs-on: ubuntu-latest
