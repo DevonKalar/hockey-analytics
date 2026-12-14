@@ -79,7 +79,7 @@ packages/ui/
 ├─ src/
 │  ├─ theme.css             # tokens → Tailwind @theme
 │  ├─ primitives/           # Button, Segmented, Tag, Input
-│  ├─ data/                 # StatTile, StatTable, PercentileBar
+│  ├─ data/                 # StatTile, StatTable, DataCredit, PercentileBar
 │  ├─ hockey/               # Rink, ShotMap, LineCard, ScoutNote
 │  │  └─ ShotMap/
 │  │     ├─ ShotMap.tsx
@@ -97,6 +97,22 @@ Rules for the package:
   DTOs. Pages map API data into them.
 - Every exported component has a story. A component gets promoted here from a
   page folder once a second page needs it.
+- Every chart and table renders `DataCredit` itself, so a page can't leave the
+  MoneyPuck credit out.
+
+### Theme
+
+`src/theme.css` is the source of truth for the design tokens. Arena (dark) is
+the default and `data-theme="ice"` switches to Ice (light). Utilities use the
+token names, such as `bg-surface-100`, and Tailwind's default colours, fonts,
+type sizes, radii and shadows are removed. Fonts are self-hosted through
+`@fontsource`, so the app makes no font request to a third party.
+
+### Tests
+
+`pnpm --filter @forecheck/ui test` runs behaviour tests with Testing Library,
+checks token contrast, and runs every story in Chromium once per theme with
+axe violations failing the run.
 
 ## Web client
 
