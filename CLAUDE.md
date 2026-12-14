@@ -8,6 +8,11 @@ decisions behind it are in [docs/adr/](docs/adr/0001-founding-decisions.md).
 Read both for the area you are changing before you write code. If a change
 contradicts them, say so and agree on it first, then update them in the same PR.
 
+## Commands
+
+Run `pnpm format:check`, `lint`, `typecheck` and `boundaries` from the root.
+Each covers both JavaScript and Python.
+
 ## Boundaries
 
 - API modules: `ingest` → `insights` → `analytics` → `league` → `identity`.

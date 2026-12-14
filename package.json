@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . && pnpm -r --if-present format",
+    "format:check": "prettier --check . && pnpm -r --if-present format:check",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",
     "boundaries": "pnpm -r --if-present boundaries"

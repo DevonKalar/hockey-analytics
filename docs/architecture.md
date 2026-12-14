@@ -50,7 +50,7 @@ needs `packages/ui` and `packages/config`, so it builds from the repository root
 forecheck/
 ├─ apps/
 │  ├─ web/                  # React client (Vite) + Caddyfile + Dockerfile
-│  └─ api/                  # Django project + Dockerfile, pyproject.toml, uv.lock
+│  └─ api/                  # Django project + Dockerfile, pyproject.toml, uv.lock, package.json (scripts)
 ├─ packages/
 │  ├─ ui/                   # @forecheck/ui: components, theme.css, Storybook
 │  └─ config/               # shared tsconfig, eslint, dependency-cruiser presets
