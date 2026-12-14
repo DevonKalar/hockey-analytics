@@ -1,0 +1,17 @@
+{
+  "name": "@forecheck/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "boundaries": "depcruise src"
+  },
+  "devDependencies": {
+    "@forecheck/config": "workspace:*",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3"
+  }
+}

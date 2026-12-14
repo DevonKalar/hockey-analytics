@@ -1,0 +1,21 @@
+# JavaScript
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.import_linter_cache/
+
+# Environment and data. MoneyPuck files are never committed.
+.env
+.env.*
+!.env.example
+/data/
+
+# Local agent settings
+.claude/settings.local.json
