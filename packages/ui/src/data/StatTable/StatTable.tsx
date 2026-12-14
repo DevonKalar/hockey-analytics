@@ -2,7 +2,13 @@ import { type ReactNode, useId, useState } from "react";
 
 import { cx } from "../../lib/cx";
 import { DataCredit } from "../DataCredit/DataCredit";
-import { nextSort, sortRows, type SortValue, type StatSort } from "./sort";
+import {
+  isMissing,
+  nextSort,
+  sortRows,
+  type SortValue,
+  type StatSort,
+} from "./sort";
 
 export interface StatColumn<Row> {
   id: string;
@@ -42,6 +48,10 @@ const headerText =
   "font-display text-eyebrow font-semibold tracking-[0.1em] uppercase";
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+
+function plainValue(value: SortValue) {
+  return isMissing(value) ? "—" : value;
+}
 
 /** A dense, sortable table of players, lines or games. */
 export function StatTable<Row>({
@@ -174,7 +184,7 @@ export function StatTable<Row>({
                       >
                         {column.cell
                           ? column.cell(row)
-                          : (column.value(row) ?? "—")}
+                          : plainValue(column.value(row))}
                         {index === 0 && highlighted && (
                           <span className="sr-only"> (highlighted)</span>
                         )}

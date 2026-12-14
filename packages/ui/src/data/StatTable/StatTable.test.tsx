@@ -131,4 +131,13 @@ describe("StatTable", () => {
       screen.getByRole("cell", { name: "No skaters match these filters." }),
     ).toHaveAttribute("colspan", "2");
   });
+
+  it.each([Number.NaN, ""])("shows a dash for the value %o", (value) => {
+    renderTable({
+      columns: [columns[0]!, { id: "gpg", header: "G/GP", value: () => value }],
+      rows: rows.slice(0, 1),
+    });
+
+    expect(screen.getByRole("cell")).toHaveTextContent("—");
+  });
 });

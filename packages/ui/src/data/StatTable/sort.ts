@@ -7,16 +7,23 @@ export interface StatSort {
   direction: SortDirection;
 }
 
-// Numeric collation reads "9:05" as less than "16:48".
+// Numeric collation reads "9:05" as less than "16:48". It compares runs of
+// digits, so it can't order decimals or negative numbers.
 const collator = new Intl.Collator("en", { numeric: true });
 
-const isMissing = (value: SortValue) =>
+/** True for a value that a table shows as a dash and sorts last. */
+export const isMissing = (value: SortValue) =>
   value === null || value === undefined || value === "" || Number.isNaN(value);
 
 function compare(a: string | number, b: string | number): number {
-  return typeof a === "number" && typeof b === "number"
-    ? a - b
-    : collator.compare(String(a), String(b));
+  const numberA = Number(a);
+  const numberB = Number(b);
+  const aIsNumber = !Number.isNaN(numberA);
+  const bIsNumber = !Number.isNaN(numberB);
+  if (aIsNumber && bIsNumber) return numberA - numberB;
+  // Keeping numbers ahead of other text gives a mixed column one stable order.
+  if (aIsNumber !== bIsNumber) return aIsNumber ? -1 : 1;
+  return collator.compare(String(a), String(b));
 }
 
 /** A sorted copy of `rows`. Missing values go last in both directions. */

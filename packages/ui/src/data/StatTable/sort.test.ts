@@ -19,6 +19,22 @@ describe("sortRows", () => {
     ]);
   });
 
+  it("orders numbers written as text by their value", () => {
+    expect(sorted(["54.3", "54.25"], "asc")).toEqual(["54.25", "54.3"]);
+    expect(sorted(["-2", "+0.42", "-10"], "asc")).toEqual([
+      "-10",
+      "-2",
+      "+0.42",
+    ]);
+  });
+
+  it("orders numbers before other text, whatever order they arrive in", () => {
+    const expected = ["-10", "-2", "DNP"];
+
+    expect(sorted(["DNP", "-2", "-10"], "asc")).toEqual(expected);
+    expect(sorted(["-2", "DNP", "-10"], "asc")).toEqual(expected);
+  });
+
   it.each(["asc", "desc"] as const)(
     "puts missing values last when %s",
     (direction) => {
