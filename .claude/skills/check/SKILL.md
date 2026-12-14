@@ -22,28 +22,32 @@ Decide this for every row before running anything.
 
 ## Checks
 
-`pnpm lint` and `pnpm test` are the root scripts. Read `package.json` to see
-what they already cover, and don't run a tool twice.
+Root `package.json` holds the JavaScript scripts. Read it to see what they
+already cover, and don't run a tool twice.
 
 | # | Check | Needs | Command |
 | --- | --- | --- | --- |
 | 1 | Python lint | `apps/api` | `uv run --directory apps/api ruff check .` |
-| 2 | Python types | `apps/api` | mypy or pyright, whichever `pyproject.toml` configures |
-| 3 | JS lint | `apps/web` or `packages/ui` | `pnpm lint` |
-| 4 | TS types | `apps/web` or `packages/ui` | `pnpm -r exec tsc --noEmit` |
-| 5 | Python boundaries | `apps/api/forecheck` | `uv run --directory apps/api lint-imports` |
-| 6 | Contract-only imports | `apps/api/forecheck` | the pytest architecture test |
-| 7 | JS boundaries | `apps/web` | dependency-cruiser, through its `package.json` script |
-| 8 | OpenAPI drift | `apps/api` and `apps/web` | `pnpm gen:api`, then `git diff --exit-code -- apps/web/src/api/schema.d.ts` |
-| 9 | API tests | `apps/api` | `uv run --directory apps/api pytest` |
-| 10 | Web and UI tests | `apps/web` or `packages/ui` | `pnpm test` |
-| 11 | Storybook smoke | `packages/ui` stories | the Storybook test script in `packages/ui/package.json` |
-| 12 | API image | `apps/api/Dockerfile` | `docker build apps/api` |
-| 13 | Web image | `apps/web/Dockerfile` | `docker build -f apps/web/Dockerfile .` |
+| 2 | Python types | `apps/api` | `uv run --directory apps/api mypy .` |
+| 3 | JS format | `package.json` | `pnpm format:check` |
+| 4 | JS lint | `apps/web` or `packages/ui` | `pnpm lint` |
+| 5 | TS types | `apps/web` or `packages/ui` | `pnpm typecheck` |
+| 6 | Python boundaries | `apps/api/forecheck` | `uv run --directory apps/api lint-imports` |
+| 7 | Contract-only imports | a module with a `contract.py` | the pytest architecture test |
+| 8 | JS boundaries | `apps/web` | `pnpm boundaries` |
+| 9 | OpenAPI drift | OpenAPI schema generation in `apps/api` | `pnpm gen:api`, then `git diff --exit-code -- apps/web/src/api/schema.d.ts` |
+| 10 | API tests | Python test files | `uv run --directory apps/api pytest` |
+| 11 | Web and UI tests | JS test files | `pnpm test` |
+| 12 | Storybook smoke | `packages/ui` stories | the Storybook test script in `packages/ui/package.json` |
+| 13 | API image | `apps/api/Dockerfile` | `docker build apps/api` |
+| 14 | Web image | `apps/web/Dockerfile` | `docker build -f apps/web/Dockerfile .` |
+
+Run `pnpm install --frozen-lockfile` first. When you add the code a row needs,
+add its command to the CI workflow in the same PR.
 
 - API tests need Postgres: `docker compose up -d --wait` first, using the
   database service name in `compose.yaml`.
-- Check 8 compares against the last commit. A difference on a dirty tree can be
+- Check 9 compares against the last commit. A difference on a dirty tree can be
   your own uncommitted regeneration: read the diff before calling it drift.
 
 ## Failures

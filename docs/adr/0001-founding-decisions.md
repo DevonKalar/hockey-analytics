@@ -155,11 +155,11 @@ Django's migration defaults.
 ## The web build context is the repo root (critical)
 
 The web service on Railway uses the root directory with Dockerfile path
-`apps/web/Dockerfile`, and watch paths cover `apps/web/**` and
-`packages/ui/**`.
+`apps/web/Dockerfile`, and watch paths cover `apps/web/**`, `packages/ui/**`
+and `packages/config/**`.
 
-**Why:** the client needs the UI package's source at build time. A web service
-rooted at `apps/web` can't see it.
+**Why:** the client needs the UI package's source and the shared `tsconfig` at
+build time. A web service rooted at `apps/web` can't see them.
 
 Instead of publishing `@forecheck/ui` to a registry, which adds a release step
 for no benefit here.

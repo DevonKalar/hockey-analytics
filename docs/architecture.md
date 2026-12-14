@@ -44,7 +44,7 @@ reaches it only through a presigned URL.
 One monorepo, two apps, one shared package. The JavaScript side uses pnpm
 workspaces and the Python side uses uv. The API doesn't depend on any
 JavaScript package, so Railway can build it from `apps/api` alone. The web build
-needs `packages/ui`, so it builds from the repository root.
+needs `packages/ui` and `packages/config`, so it builds from the repository root.
 
 ```text
 forecheck/
@@ -270,7 +270,7 @@ start command, so there's no third image to maintain.
 
 | Service | Build | Start | Networking | Watch paths |
 | --- | --- | --- | --- | --- |
-| web | `apps/web/Dockerfile`, root = repo | Caddy (image default) | Public domain; `API_HOST` and `API_PORT` as reference variables | `apps/web/**`, `packages/ui/**` |
+| web | `apps/web/Dockerfile`, root = repo | Caddy (image default) | Public domain; `API_HOST` and `API_PORT` as reference variables | `apps/web/**`, `packages/ui/**`, `packages/config/**` |
 | api | `apps/api/Dockerfile`, root = `apps/api` | gunicorn; pre-deploy: migrate | Private only; health check at `/api/health` | `apps/api/**` |
 | worker | Same as api | `python manage.py db_worker` | Private only; no port | `apps/api/**` |
 | Postgres | Railway database | n/a | Private; `DATABASE_URL` referenced by api and worker | n/a |

@@ -47,8 +47,3 @@ fewer. Bodies wrap at 72. No trailers and no agent attribution. See the
 
 The skills are written against the commands planned for the project. Update a skill
 in the same PR that makes a command differ from it.
-
-## To do
-
-- When `.github/workflows/ci.yml` exists, add its jobs as required status checks
-  to the `main` and `dev` rulesets on GitHub.
