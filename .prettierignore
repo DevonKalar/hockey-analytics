@@ -1,4 +1,11 @@
 pnpm-lock.yaml
-apps/api/
+# Python environment and caches
+**/.venv/
+**/__pycache__/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.pytest_cache/
+**/.import_linter_cache/
+
 .claude/
 **/*.md
