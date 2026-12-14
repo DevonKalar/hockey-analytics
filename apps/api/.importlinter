@@ -1,0 +1,16 @@
+# import-linter fails when it has no contracts, so the module flow rule is here
+# from the start. Parentheses mark a layer as optional: remove them once the
+# module exists.
+[importlinter]
+root_package = forecheck
+include_external_packages = True
+
+[importlinter:contract:flow]
+name = Data flows one way
+type = layers
+layers =
+    (forecheck.ingest)
+    (forecheck.insights)
+    (forecheck.analytics)
+    (forecheck.league)
+    (forecheck.identity)
