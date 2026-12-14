@@ -59,4 +59,38 @@ describe("StatTile", () => {
 
     expect(container.querySelector("[data-direction]")).toBeNull();
   });
+
+  it("rounds a calculated delta by default", () => {
+    const { container } = render(
+      <StatTile label="xGF%" value="54.2" delta={54.2 - 51.1} />,
+    );
+
+    expect(spokenDelta(container)).toBe("+3.1");
+  });
+
+  it.each([0.004, -0.004])(
+    "shows a delta of %s that rounds to zero as level",
+    (delta) => {
+      const { container } = render(
+        <StatTile
+          label="xGF/60"
+          value="2.91"
+          delta={delta}
+          formatDelta={(value) => value.toFixed(2)}
+        />,
+      );
+
+      const element = container.querySelector("[data-direction]")!;
+      expect(element).toHaveAttribute("data-direction", "level");
+      expect(spokenDelta(container)).toBe("0.00");
+    },
+  );
+
+  it("leaves out a delta that is not a number", () => {
+    const { container } = render(
+      <StatTile label="P/60" value="0.00" delta={Number.NaN} />,
+    );
+
+    expect(container.querySelector("[data-direction]")).toBeNull();
+  });
 });

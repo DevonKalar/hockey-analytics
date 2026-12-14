@@ -15,7 +15,10 @@ export interface StatTileProps {
   delta?: number | undefined;
   /** What the delta compares with, such as "vs lg". */
   deltaLabel?: string | undefined;
-  /** Formats the delta. A plus sign is added to positive values. */
+  /**
+   * Formats the delta. A plus sign is added to positive values. Defaults to at
+   * most two decimals.
+   */
   formatDelta?: ((delta: number) => string) | undefined;
   className?: string | undefined;
 }
@@ -27,22 +30,30 @@ const DIRECTIONS = {
   level: { arrow: "■", color: "text-ink-muted" },
 } as const;
 
+const defaultFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 2,
+  useGrouping: false,
+});
+
 function Delta({
   delta,
   label,
-  format = String,
+  format = (value) => defaultFormat.format(value),
 }: {
   delta: number;
   label: string | undefined;
   format: ((delta: number) => string) | undefined;
 }) {
-  const direction = delta > 0 ? "up" : delta < 0 ? "down" : "level";
+  // The direction follows the printed figure, so that a difference too small
+  // to show doesn't get an arrow beside a zero.
+  const shownAsZero = !/[1-9]/.test(format(delta));
+  const direction = shownAsZero ? "level" : delta > 0 ? "up" : "down";
   const { arrow, color } = DIRECTIONS[direction];
   return (
     <span data-direction={direction} className={color}>
       <span aria-hidden="true">{arrow} </span>
-      {delta > 0 && "+"}
-      {format(delta)}
+      {direction === "up" && "+"}
+      {format(shownAsZero ? 0 : delta)}
       {label && <span className="text-ink-muted"> {label}</span>}
     </span>
   );
@@ -79,7 +90,7 @@ export function StatTile({
       </div>
       <div className="flex flex-wrap items-baseline gap-x-3 font-mono text-eyebrow text-ink-muted">
         {rank && <span className="text-ink">{rank}</span>}
-        {delta !== undefined && (
+        {delta !== undefined && Number.isFinite(delta) && (
           <Delta delta={delta} label={deltaLabel} format={formatDelta} />
         )}
       </div>
