@@ -83,4 +83,35 @@ describe("Segmented", () => {
     expect(first).toBeChecked();
     expect(second).toBeChecked();
   });
+
+  it("selects the first option when the options arrive late", () => {
+    const { rerender } = render(<Segmented label="Game state" options={[]} />);
+
+    rerender(<Segmented label="Game state" options={options} />);
+
+    expect(radio("5v5")).toBeChecked();
+  });
+
+  it("selects the default when the options arrive late", () => {
+    const { rerender } = render(
+      <Segmented label="Game state" options={[]} defaultValue="pp" />,
+    );
+
+    rerender(
+      <Segmented label="Game state" options={options} defaultValue="pp" />,
+    );
+
+    expect(radio("PP")).toBeChecked();
+  });
+
+  it("falls back to the first option when the selected one goes", async () => {
+    const { rerender } = render(
+      <Segmented label="Game state" options={options} />,
+    );
+    await userEvent.click(radio("PK"));
+
+    rerender(<Segmented label="Game state" options={options.slice(0, 2)} />);
+
+    expect(radio("5v5")).toBeChecked();
+  });
 });

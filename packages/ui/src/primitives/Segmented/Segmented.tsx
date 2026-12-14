@@ -33,8 +33,10 @@ export function Segmented<Value extends string>({
   className,
 }: SegmentedProps<Value>) {
   const name = useId();
-  const [ownValue, setOwnValue] = useState(defaultValue ?? options[0]?.value);
-  const selected = value ?? ownValue;
+  const [ownValue, setOwnValue] = useState(defaultValue);
+  // Options can load late or drop the picked one. Something stays selected.
+  const ownValueOffered = options.some((option) => option.value === ownValue);
+  const selected = value ?? (ownValueOffered ? ownValue : options[0]?.value);
 
   return (
     <div
